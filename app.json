@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "Iniciando aplicaci\u00f3n",
+    "slug": "san-mateo-expo-app-direct",
+    "scheme": "sanmateoapp",
+    "version": "3.12.3",
+    "orientation": "portrait",
+    "icon": "./assets/victimas.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/sanmateo-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "updates": {
+      "fallbackToCacheTimeout": 0
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/sanmateo-icon.png",
+        "backgroundColor": "#ffffff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/sanmateo-icon.png"
+    }
+  }
+}
