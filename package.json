@@ -10,9 +10,12 @@
     "web": "expo start --web"
   },
   "dependencies": {
+    "@react-native-picker/picker": "^2.11.2",
     "expo": "54.0.8",
     "expo-status-bar": "*",
+    "formik": "^2.4.6",
     "react": "19.1.0",
-    "react-native": "0.81.4"
+    "react-native": "0.81.4",
+    "yup": "^1.7.1"
   }
 }

@@ -5,6 +5,8 @@ import { fetchJSON } from '../lib/net.js';
 import ProductCard from '../components/ProductCard.js';
 import TabBar from '../components/TabBar.js';
 import Hamburger from '../components/Hamburger.js';
+import Inscripciones from '../components/Inscripciones';
+
 
 function normalize(str=''){ return str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 
@@ -69,12 +71,12 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
     </View>
 
     <ScrollView contentContainerStyle={{padding:12}} keyboardShouldPersistTaps="handled">
-      <Text style={s.section}>Promociones</Text>
+      <Text style={s.section}>Noticias</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{paddingVertical:8}}>
         {banners.map((b,i)=>(<Banner key={i} item={b}/>))}
       </ScrollView>
 
-      <Text style={s.section}>Productos</Text>
+      <Text style={s.section}>Portal de Programas</Text>
       <FlatList
         data={products}
         keyExtractor={(item,idx)=>String(item?.id ?? idx)}
@@ -85,6 +87,13 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
       {err ? <Text style={{color:'#B00020', marginTop:8}}>{err}</Text> : null}
       {loading ? <Text style={{marginTop:8}}>Cargando…</Text> : null}
     </ScrollView>
+  
+
+    <Inscripciones
+        titulo="Convocatoria de Inscripciones 2025"
+        descripcion="Postúlate a oportunidades programas para comunidades vulnerables."
+        onPress={() => navigation.navigate('Inscripciones')}
+    />
 
     <TabBar active="home" onHome={onHome} onCatalog={onCatalog} onLogout={onLogout} cartCount={cartCount} />
   </View>);
