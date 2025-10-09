@@ -5,7 +5,6 @@ export default function ProductCard({ item, onPress }){
     <TouchableOpacity style={s.card} onPress={()=>onPress?.(item)}>
       {item?.image ? <Image source={{uri: item.image}} style={s.img}/> : <View style={[s.img,{backgroundColor:'#e5e7eb'}]} />}
       <Text numberOfLines={1} style={s.name}>{item?.name||'Producto'}</Text>
-      <Text style={s.price}>${(item?.price||0).toLocaleString()}</Text>
     </TouchableOpacity>
   );
 }
