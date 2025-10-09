@@ -44,7 +44,9 @@ export default function App(){
       {screen==="home"&&<HomeScreen user={user} onCatalog={gotoCatalog} onLogout={logout} onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onOpenProduct={gotoProduct} cartCount={cartCount} />}
       {screen==="catalog"&&<CatalogScreen onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onLogout={logout} onOpenProduct={gotoProduct} cartCount={cartCount} />}
       {screen==="product"&&<ProductDetailScreen product={selected} onBack={()=>setScreen("home")} user={user} onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onCatalog={()=>{reloadCartCount(user?.email); gotoCatalog();}} onLogout={logout} onCartInc={(n)=>setCartCount(c=>c+(n||0))} />}
-      {screen==="diag"&&<DiagScreen />}
+      {screen==="diag"&&<DiagScreen />}    
+      
     </ErrorBoundary>
+   
   </SafeAreaView>);
 }

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, Text, StyleSheet, TextInput, ScrollView, Image, TouchableOpacity, FlatList, Keyboard } from 'react-native';
+import { View, Text, StyleSheet, TextInput, ScrollView, Image, TouchableOpacity, FlatList, Keyboard, Linking } from 'react-native';
 import { API } from '../config.js';
 import { fetchJSON } from '../lib/net.js';
 import ProductCard from '../components/ProductCard.js';
@@ -47,9 +47,13 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
   useEffect(()=>{ loadInitial(); },[]);
 
   const Banner = ({item}) => (
-    <View style={s.bannerItem}>
+    <TouchableOpacity
+      style={s.bannerItem}
+      onPress={() => item?.link && Linking.openURL(item.link)}
+    >
       {item?.image ? <Image source={{uri:item.image}} style={s.bannerImg}/> : <View style={[s.bannerImg,{backgroundColor:'#dbeafe'}]} />}
-    </View>
+      <Text style={s.bannerTitle} numberOfLines={2}>{item?.title}</Text>
+    </TouchableOpacity>
   );
 
   return (<View style={s.c}>
@@ -69,12 +73,12 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
     </View>
 
     <ScrollView contentContainerStyle={{padding:12}} keyboardShouldPersistTaps="handled">
-      <Text style={s.section}>Promociones</Text>
+      <Text style={s.section}>Noticias</Text>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{paddingVertical:8}}>
         {banners.map((b,i)=>(<Banner key={i} item={b}/>))}
       </ScrollView>
 
-      <Text style={s.section}>Productos</Text>
+      <Text style={s.section}>Portal de Programas</Text>
       <FlatList
         data={products}
         keyExtractor={(item,idx)=>String(item?.id ?? idx)}
@@ -92,10 +96,25 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
 
 const s=StyleSheet.create({
   c:{flex:1, backgroundColor:'#fff'},
-  header:{flexDirection:'row', alignItems:'center', paddingHorizontal:12, paddingTop:12, gap:8},
+  header:{flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingTop:50, gap:8},
   search:{flex:1, backgroundColor:'#eef2ff', borderRadius:10, paddingHorizontal:12, paddingVertical:8},
   searchBtn:{backgroundColor:'#0057FF', paddingHorizontal:12, paddingVertical:10, borderRadius:10},
-  section:{fontWeight:'700', marginTop:12, marginBottom:8, fontSize:16},
+  section:{fontWeight:'700', marginTop:12, marginBottom:8, fontSize:20},
   bannerItem:{width:280, height:120, borderRadius:16, overflow:'hidden', marginRight:12, backgroundColor:'#eef2ff', justifyContent:'center', alignItems:'center'},
-  bannerImg:{width:'100%', height:'100%'}
+  bannerImg:{width:'100%', height:'100%'},
+  bannerTitle: {
+  position: 'absolute',
+  bottom: 8,
+  left: 12,
+  right: 12,
+  fontSize: 14,
+  fontWeight: '600',
+  color: '#ffffff',
+  backgroundColor: 'rgba(0,0,0,0.5)',
+  paddingHorizontal: 8,
+  paddingVertical: 4,
+  borderRadius: 6,
+  overflow: 'hidden',
+},
+
 });

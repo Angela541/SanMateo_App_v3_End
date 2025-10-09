@@ -2,22 +2,97 @@ import React, { useEffect, useState } from "react";
 import { View, Text, ActivityIndicator, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { API } from "../config.js";
 import { fetchJSON } from "../lib/net.js";
-export default function SplashScreen({ onClose, onDiag }){
+
+export default function SplashScreen({ onClose, onDiag }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  useEffect(()=>{ let mounted = true; (async()=>{
-    try{ await fetchJSON(API.SPLASH); }catch(e){ setError(`Splash no disponible: ${e?.message||'sin detalle'}`); }
-    finally{ if(mounted) setLoading(false); }
-  })(); return ()=>{mounted=false}; },[]);
-  return (<View style={st.c}>
-    <Image source={require("../../assets/sanmateo-icon.png")} style={st.img} resizeMode="contain" />
-    <Text style={st.t}>Iniciando aplicación</Text>
-    {loading && <ActivityIndicator size="small" />}
-    {error? <Text style={st.e}>{error}</Text>:null}
-    <View style={{flexDirection:'row', gap:12, marginTop:12}}>
-      <TouchableOpacity style={st.b} onPress={onClose}><Text style={st.bt}>Entrar</Text></TouchableOpacity>
-      <TouchableOpacity style={[st.b,{backgroundColor:'#6b7280'}]} onPress={onDiag}><Text style={st.bt}>Diagnóstico</Text></TouchableOpacity>
+
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        await fetchJSON(API.SPLASH);
+      } catch (e) {
+        setError(`Servicio no disponible: ${e?.message || 'sin detalle'}`);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    })();
+    return () => { mounted = false };
+  }, []);
+
+  return (
+    <View style={styles.container}>
+      <Image source={require("../../assets/victimas_sf.png")} style={styles.logo} resizeMode="contain" />
+      <Text style={styles.title}>Gobierno de Colombia</Text>
+      <Text style={styles.subtitle}>Iniciando plataforma institucional</Text>
+      {loading && <ActivityIndicator size="small" color="#0A3D62" style={{ marginTop: 12 }} />}
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <View style={styles.buttonGroup}>
+        <TouchableOpacity style={styles.primaryButton} onPress={onClose}>
+          <Text style={styles.buttonText}>Continuar</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.secondaryButton} onPress={onDiag}>
+          <Text style={styles.buttonText}>Diagnóstico</Text>
+        </TouchableOpacity>
+      </View>
     </View>
-  </View>);
+  );
 }
-const st=StyleSheet.create({c:{flex:1,alignItems:'center',justifyContent:'center',padding:24,backgroundColor:'#fff'},img:{width:160,height:160,marginBottom:12},t:{fontSize:22,fontWeight:'600',marginBottom:8},e:{color:'#B00020',marginTop:8,textAlign:'center'},b:{backgroundColor:'#0057FF',paddingVertical:12,paddingHorizontal:16,borderRadius:12},bt:{color:'#fff',fontWeight:'600'}});
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#F4F6F8",
+    alignItems: "center",
+    justifyContent: "center",
+    padding: 24,
+  },
+  logo: {
+    width: 240,
+    height: 240,
+    marginBottom: 20,
+  },
+  title: {
+    fontSize: 24,
+    fontWeight: "700",
+    color: "#0A3D62",
+    marginBottom: 4,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: "#4B5563",
+    marginBottom: 12,
+    textAlign: "center",
+  },
+  error: {
+    color: "#B91C1C",
+    textAlign: "center",
+    marginTop: 10,
+    fontSize: 14,
+  },
+  buttonGroup: {
+    flexDirection: "row",
+    gap: 16,
+    marginTop: 24,
+  },
+  primaryButton: {
+    backgroundColor: "#0A3D62",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    elevation: 2,
+  },
+  secondaryButton: {
+    backgroundColor: "#6B7280",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 8,
+    elevation: 2,
+  },
+  buttonText: {
+    color: "#FFFFFF",
+    fontWeight: "600",
+    fontSize: 15,
+  },
+});
