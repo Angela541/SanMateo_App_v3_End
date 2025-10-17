@@ -37,15 +37,59 @@ export default function TabBar({ active='home', onHome, onCatalog, onLogout, car
   );
 }
 
-const s=StyleSheet.create({
-  bar:{flexDirection:'row', justifyContent:'space-around', alignItems:'center',
-       paddingTop:8, paddingBottom:Platform.select({ios:16, android:12}), paddingHorizontal:8,
-       borderTopWidth:1, borderColor:'#e5e7eb', backgroundColor:'#fff'},
-  item:{flex:1, alignItems:'center', gap:2},
-  iconWrap:{width:40, height:36, borderRadius:12, alignItems:'center', justifyContent:'center', backgroundColor:'#f3f4f6', position:'relative'},
-  iconWrapA:{backgroundColor:'#0057FF10'},
-  lbl:{fontSize:11, color:'#6b7280', fontWeight:'600'},
-  lblA:{color:'#111827'},
-  badge:{position:'absolute', top:-6, right:-6, backgroundColor:'#ef4444', minWidth:16, height:16, borderRadius:8, paddingHorizontal:4, alignItems:'center', justifyContent:'center'},
-  badgeTxt:{color:'#fff', fontSize:10, fontWeight:'700'}
+const s = StyleSheet.create({
+  bar: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    paddingTop: 8,
+    paddingBottom: Platform.select({ ios: 16, android: 12 }),
+    paddingHorizontal: 8,
+    borderTopWidth: 1,
+    borderColor: '#e5e7eb',
+    backgroundColor: '#0A3D62',
+    marginBottom: Platform.select({ ios: 10, android: 5 }), // ✅ Eleva la barra para que no se tape
+  },
+  item: {
+    flex: 1,
+    alignItems: 'center',
+    gap: 2,
+  },
+  iconWrap: {
+    width: 40,
+    height: 36,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#f3f4f6',
+    position: 'relative',
+  },
+  iconWrapA: {
+    backgroundColor: '#fff',
+  },
+  lbl: {
+    fontSize: 11,
+    color: '#6b7280',
+    fontWeight: '600',
+  },
+  lblA: {
+    color: '#6b7280',
+  },
+  badge: {
+    position: 'absolute',
+    top: -6,
+    right: -6,
+    backgroundColor: '#ef4444',
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    paddingHorizontal: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  badgeTxt: {
+    color: '#fff',
+    fontSize: 10,
+    fontWeight: '700',
+  },
 });
