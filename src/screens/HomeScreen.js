@@ -5,12 +5,11 @@ import { fetchJSON } from '../lib/net.js';
 import ProductCard from '../components/ProductCard.js';
 import TabBar from '../components/TabBar.js';
 import Hamburger from '../components/Hamburger.js';
-import Inscripciones from '../components/Inscripciones';
 
 
 function normalize(str=''){ return str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 
-export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenProduct, cartCount=0 }){
+export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenProduct, onOpenNews, onInscripciones, cartCount=0 }){
   const [query,setQuery]=useState('');
   const [banners,setBanners]=useState([]);
   const [products,setProducts]=useState([]);
@@ -51,9 +50,14 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
   const Banner = ({item}) => (
     <TouchableOpacity
       style={s.bannerItem}
-      onPress={() => item?.link && Linking.openURL(item.link)}
+      onPress={() => onOpenNews?.(item?.link)}
+      /* onPress={() => item?.link && Linking.openURL(item.link)} */
     >
-      {item?.image ? <Image source={{uri:item.image}} style={s.bannerImg}/> : <View style={[s.bannerImg,{backgroundColor:'#dbeafe'}]} />}
+      {item?.image ? (
+        <Image source={{uri:item.image}} style={s.bannerImg}/>
+      ) : (
+        <View style={[s.bannerImg,{backgroundColor:'#dbeafe'}]} />
+      )}
       <Text style={s.bannerTitle} numberOfLines={2}>{item?.title}</Text>
     </TouchableOpacity>
   );
@@ -80,6 +84,8 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
         {banners.map((b,i)=>(<Banner key={i} item={b}/>))}
       </ScrollView>
 
+      
+
       <Text style={s.section}>Portal de Programas</Text>
       <FlatList
         data={products}
@@ -90,14 +96,9 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
       />
       {err ? <Text style={{color:'#B00020', marginTop:8}}>{err}</Text> : null}
       {loading ? <Text style={{marginTop:8}}>Cargando…</Text> : null}
-    </ScrollView>
-  
 
-    <Inscripciones
-        titulo="Convocatoria de Inscripciones 2025"
-        descripcion="Postúlate a oportunidades programas para comunidades vulnerables."
-        onPress={() => navigation.navigate('Inscripciones')}
-    />
+      
+    </ScrollView>
 
     <TabBar active="home" onHome={onHome} onCatalog={onCatalog} onLogout={onLogout} cartCount={cartCount} />
   </View>);
@@ -125,5 +126,28 @@ const s=StyleSheet.create({
   borderRadius: 6,
   overflow: 'hidden',
 },
+inscCard: {
+  backgroundColor: '#F9F9F9',
+  padding: 20,
+  borderRadius: 12,
+  marginVertical: 10,
+  marginHorizontal: 16,
+},
+inscTitle: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  marginBottom: 6,
+},
+inscDesc: {
+  fontSize: 14,
+  color: '#555',
+  marginBottom: 10,
+},
+inscBtn: {
+  color: '#007AFF',
+  fontWeight: '600',
+  fontSize: 16,
+},
+
 
 });

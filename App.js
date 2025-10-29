@@ -11,17 +11,24 @@ import ErrorBoundary from "./src/components/ErrorBoundary.js";
 import DiagScreen from "./src/screens/DiagScreen.js";
 import { API } from "./src/config.js";
 import { fetchJSON } from "./src/lib/net.js";
+import NewsDetailScreen from "./src/screens/NewsDetailScreen.js";
+import InscripcionesScreen from "./src/screens/InscripcionesScreen.js";
 
 export default function App(){
   const [screen,setScreen]=useState("splash");
   const [user,setUser]=useState(null);
   const [selected,setSelected]=useState(null);
   const [cartCount, setCartCount] = useState(0);
+  const [selectedNews, setSelectedNews] = useState(null);
 
   function gotoHome(){ setScreen("home"); }
   function gotoCatalog(){ setScreen("catalog"); }
   function gotoProduct(item){ setSelected(item); setScreen("product"); }
   function logout(){ setUser(null); setCartCount(0); setScreen("login"); }
+  function gotoNews(link){ setSelectedNews(link); setScreen("news"); }
+  function goBackFromNews(){ setSelectedNews(null); setScreen("home"); }
+  
+
 
   async function reloadCartCount(email){
     if(!email) return;
@@ -41,12 +48,17 @@ export default function App(){
       {screen==="splash"&&<SplashScreen onClose={()=>setScreen("login")} onDiag={()=>setScreen("diag")} />}
       {screen==="login"&&<LoginScreen onSuccess={(u)=>{setUser(u); setScreen('home');}} onRegister={()=>setScreen("register")} />}
       {screen==="register"&&<RegisterScreen onBack={()=>setScreen("login")} />}
-      {screen==="home"&&<HomeScreen user={user} onCatalog={gotoCatalog} onLogout={logout} onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onOpenProduct={gotoProduct} cartCount={cartCount} />}
+      {screen==="home"&&<HomeScreen user={user} onCatalog={gotoCatalog} onLogout={logout} onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onOpenProduct={gotoProduct} onOpenNews={gotoNews} cartCount={cartCount} />}
       {screen==="catalog"&&<CatalogScreen onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onLogout={logout} onOpenProduct={gotoProduct} cartCount={cartCount} />}
       {screen==="product"&&<ProductDetailScreen product={selected} onBack={()=>setScreen("home")} user={user} onHome={()=>{reloadCartCount(user?.email); gotoHome();}} onCatalog={()=>{reloadCartCount(user?.email); gotoCatalog();}} onLogout={logout} onCartInc={(n)=>setCartCount(c=>c+(n||0))} />}
       {screen==="diag"&&<DiagScreen />}    
+      {screen==="news" && <NewsDetailScreen link={selectedNews} onBack={goBackFromNews}/>}
+
+
       
     </ErrorBoundary>
+    
+
    
   </SafeAreaView>);
 }
