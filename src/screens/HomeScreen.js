@@ -8,16 +8,21 @@ import { fetchJSON } from '../lib/net.js';
 import ProductCard from '../components/ProductCard.js';
 import TabBar from '../components/TabBar.js';
 import Hamburger from '../components/Hamburger.js';
-import Inscripciones from '../components/Inscripciones';
-
-
-
+import Inscripciones from '../components/Inscripciones.js';
 
 function normalize(str = '') {
   return str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
-export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenProduct, cartCount = 0 }) {
+export default function HomeScreen({
+  user,
+  onCatalog,
+  onLogout,
+  onHome,
+  onOpenProduct,
+  onOpenFormulario, // ✅ Prop para abrir el formulario
+  cartCount = 0
+}) {
   const [query, setQuery] = useState('');
   const [banners, setBanners] = useState([]);
   const [products, setProducts] = useState([]);
@@ -26,13 +31,14 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
   const inputRef = useRef(null);
 
   async function loadInitial() {
-    setLoading(true); setErr('');
+    setLoading(true);
+    setErr('');
     try {
       const resB = await fetchJSON(API.BANNERS);
       if (resB.response.ok && Array.isArray(resB.json)) setBanners(resB.json);
       const resC = await fetchJSON(API.CATALOGO);
       const arr = Array.isArray(resC.json) ? resC.json : [];
-      setProducts(arr.slice(0, 4)); // ✅ solo 4 productos para 2 filas de 2
+      setProducts(arr.slice(0, 4)); // solo 4 productos
     } catch (e) {
       setErr(e?.message || 'Error cargando datos');
     } finally {
@@ -55,7 +61,7 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
           normalize(p?.description || '').includes(q)
         );
       }
-      setProducts(arr.slice(0, 4)); // ✅ mantener 4 resultados visibles
+      setProducts(arr.slice(0, 4));
     } catch (e) {
       setErr('No se pudo buscar');
     }
@@ -63,27 +69,27 @@ export default function HomeScreen({ user, onCatalog, onLogout, onHome, onOpenPr
 
   useEffect(() => { loadInitial(); }, []);
 
-const Banner = ({ item, navigation }) => (
-  <TouchableOpacity
-    style={s.bannerItem}
-    onPress={() => {
-      if (item?.link) {
-        navigation.navigate('WebView', { url: item.link });
-      }
-    }}
-  >
-    {item?.image
-      ? <Image source={{ uri: item.image }} style={s.bannerImg} />
-      : <View style={[s.bannerImg, { backgroundColor: '#dbeafe' }]} />}
-    <Text style={s.bannerTitle} numberOfLines={2}>{item?.title}</Text>
-  </TouchableOpacity>
-);
-
+  const Banner = ({ item }) => (
+    <TouchableOpacity
+      style={s.bannerItem}
+      onPress={() => {
+        if (item?.link) {
+          Linking.openURL(item.link);
+        }
+      }}
+    >
+      {item?.image
+        ? <Image source={{ uri: item.image }} style={s.bannerImg} />
+        : <View style={[s.bannerImg, { backgroundColor: '#dbeafe' }]} />}
+      <Text style={s.bannerTitle} numberOfLines={2}>{item?.title}</Text>
+    </TouchableOpacity>
+  );
 
   return (
     <View style={s.c}>
+      {/* 🔹 Barra superior */}
       <View style={s.header}>
-        <Hamburger onHome={onHome} onLogout={onLogout} />
+        <Hamburger onHome={onHome} onLogout={onLogout} onInscripciones={onOpenFormulario} />
         <TextInput
           ref={inputRef}
           style={s.search}
@@ -99,6 +105,7 @@ const Banner = ({ item, navigation }) => (
         </TouchableOpacity>
       </View>
 
+      {/* 🔹 Contenido principal */}
       <ScrollView contentContainerStyle={{ padding: 12 }} keyboardShouldPersistTaps="handled">
         <Text style={s.section}>Noticias</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ paddingVertical: 8 }}>
@@ -109,8 +116,8 @@ const Banner = ({ item, navigation }) => (
         <FlatList
           data={products}
           keyExtractor={(item, idx) => String(item?.id ?? idx)}
-          numColumns={2} // ✅ dos tarjetas por fila
-          columnWrapperStyle={{ justifyContent: 'space-between' }} // ✅ distribución horizontal
+          numColumns={2}
+          columnWrapperStyle={{ justifyContent: 'space-between' }}
           renderItem={({ item }) => (
             <ProductCard item={item} onPress={(it) => onOpenProduct?.(it)} />
           )}
@@ -121,12 +128,14 @@ const Banner = ({ item, navigation }) => (
         {loading ? <Text style={{ marginTop: 8 }}>Cargando…</Text> : null}
       </ScrollView>
 
+      {/* 🔹 Botón de inscripciones */}
       <Inscripciones
         titulo="Convocatoria de Inscripciones 2025"
-        descripcion="Postúlate a oportunidades programas para comunidades vulnerables."
-        onPress={() => navigation.navigate('Inscripciones')}
+        descripcion="Postúlate a oportunidades de programas para comunidades vulnerables."
+        onPress={onOpenFormulario} // ✅ Llama a la función que abre el formulario
       />
 
+      {/* 🔹 Barra inferior */}
       <TabBar
         active="home"
         onHome={onHome}

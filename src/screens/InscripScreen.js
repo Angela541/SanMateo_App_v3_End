@@ -1,21 +1,26 @@
-import React from "react";
-import { ScrollView, StyleSheet } from "react-native";
-import Inscripciones from "../components/Inscripciones"; // Asegúrate que la ruta sea correcta
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 
-export default function InscripScreen() {
+export default function InscripScreen({ onpres }) {
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Inscripciones
-        titulo="Inscripción a convocatorias 2025"
-        descripcion="Postúlate a programas de vivienda, alimentación, salud, educación y bonos alimentarios."
-      />
-    </ScrollView>
+    <View style={styles.container}>
+      <Text style={styles.title}>Inscripciones</Text>
+
+      <TouchableOpacity style={styles.button} onPress={onpres}>
+        <Text style={styles.buttonText}>Inscripciones abiertas</Text>
+      </TouchableOpacity>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    padding: 20,
-    backgroundColor: "#fff",
+  container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
+  title: { fontSize: 24, marginBottom: 20 },
+  button: {
+    backgroundColor: '#2E86DE',
+    paddingVertical: 10,
+    paddingHorizontal: 20,
+    borderRadius: 8,
   },
+  buttonText: { color: '#fff', fontSize: 16 },
 });
