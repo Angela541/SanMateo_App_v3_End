@@ -12,18 +12,28 @@ import DiagScreen from "./src/screens/DiagScreen.js";
 import FormularioScreen from "./src/screens/FormularioScreen.js";
 import { API } from "./src/config.js";
 import { fetchJSON } from "./src/lib/net.js";
+import NewsDetailScreen from "./src/screens/NewsDetailScreen.js";
 
 export default function App() {
   const [screen, setScreen] = useState("splash");
   const [user, setUser] = useState(null);
   const [selected, setSelected] = useState(null);
   const [cartCount, setCartCount] = useState(0);
+  const [selectedNews, setSelectedNews] = useState(null);
 
   function gotoHome() { setScreen("home"); }
   function gotoCatalog() { setScreen("catalog"); }
   function gotoProduct(item) { setSelected(item); setScreen("product"); }
   function gotoFormulario() { setScreen("formulario"); } // ✅ nueva función
   function logout() { setUser(null); setCartCount(0); setScreen("login"); }
+  function gotoHome(){ setScreen("home"); }
+  function gotoCatalog(){ setScreen("catalog"); }
+  function gotoProduct(item){ setSelected(item); setScreen("product"); }
+  function logout(){ setUser(null); setCartCount(0); setScreen("login"); }
+  function gotoNews(link){ setSelectedNews(link); setScreen("news"); }
+  function goBackFromNews(){ setSelectedNews(null); setScreen("home"); }
+  
+
 
   async function reloadCartCount(email) {
     if (!email) return;
@@ -62,6 +72,7 @@ export default function App() {
             onLogout={logout}
             onHome={() => { reloadCartCount(user?.email); gotoHome(); }}
             onOpenProduct={gotoProduct}
+            onOpenNews={gotoNews} 
             cartCount={cartCount}
             onOpenFormulario={gotoFormulario} // ✅ lo pasamos aquí
           />
@@ -89,6 +100,7 @@ export default function App() {
         )}
 
         {screen === "diag" && <DiagScreen />}
+        {screen==="news" && <NewsDetailScreen link={selectedNews} onBack={goBackFromNews}/>}
 
         {screen === "formulario" && (
           <FormularioScreen onBack={() => setScreen("home")} />

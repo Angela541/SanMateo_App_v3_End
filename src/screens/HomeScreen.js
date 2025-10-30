@@ -20,15 +20,21 @@ export default function HomeScreen({
   onLogout,
   onHome,
   onOpenProduct,
+  onOpenNews,  
+  cartCount = 0,
   onOpenFormulario, // ✅ Prop para abrir el formulario
-  cartCount = 0
 }) {
   const [query, setQuery] = useState('');
   const [banners, setBanners] = useState([]);
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
-  const inputRef = useRef(null);
+
+  function normalize(str=''){ return str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+
+ 
+  
+  
 
   async function loadInitial() {
     setLoading(true);
@@ -72,15 +78,14 @@ export default function HomeScreen({
   const Banner = ({ item }) => (
     <TouchableOpacity
       style={s.bannerItem}
-      onPress={() => {
-        if (item?.link) {
-          Linking.openURL(item.link);
-        }
-      }}
+      onPress={() => onOpenNews?.(item?.link)}
+      /* onPress={() => item?.link && Linking.openURL(item.link)} */
     >
-      {item?.image
-        ? <Image source={{ uri: item.image }} style={s.bannerImg} />
-        : <View style={[s.bannerImg, { backgroundColor: '#dbeafe' }]} />}
+      {item?.image ? (
+        <Image source={{uri:item.image}} style={s.bannerImg}/>
+      ) : (
+        <View style={[s.bannerImg,{backgroundColor:'#dbeafe'}]} />
+      )}
       <Text style={s.bannerTitle} numberOfLines={2}>{item?.title}</Text>
     </TouchableOpacity>
   );
