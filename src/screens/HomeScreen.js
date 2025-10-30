@@ -29,6 +29,7 @@ export default function HomeScreen({
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
+  const inputRef = useRef(null);
 
   function normalize(str=''){ return str.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
 
