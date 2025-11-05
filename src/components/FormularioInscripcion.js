@@ -1,8 +1,17 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  ScrollView,
+  Alert,
+} from 'react-native';
 import { Picker } from '@react-native-picker/picker';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
-export default function FormularioInscripcion({ onBack }) {
+export default function FormularioInscripcion() {
   const [nombre, setNombre] = useState('');
   const [apellido, setApellido] = useState('');
   const [tipoDocumento, setTipoDocumento] = useState('');
@@ -31,128 +40,51 @@ export default function FormularioInscripcion({ onBack }) {
       correo,
       programa,
     };
-
     console.log('Formulario enviado:', datos);
-
     Alert.alert('✅ Envío exitoso', 'Tu formulario ha sido enviado correctamente.');
   };
 
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Text style={styles.title}>Formulario de Inscripción</Text>
+    <View style={{ flex: 1, backgroundColor: '#fff' }}>
+      <ScrollView contentContainerStyle={styles.container}>
+        <Text style={styles.title}>Formulario de Inscripción</Text>
 
-      <TextInput
-        style={styles.input}
-        placeholder="Nombres completos"
-        value={nombre}
-        onChangeText={setNombre}
-      />
+        <TextInput style={styles.input} placeholder="Nombres completos" value={nombre} onChangeText={setNombre} />
+        <TextInput style={styles.input} placeholder="Apellidos" value={apellido} onChangeText={setApellido} />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Apellidos"
-        value={apellido}
-        onChangeText={setApellido}
-      />
+        <View style={styles.pickerContainer}>
+          <Text style={styles.label}>Tipo de Documento</Text>
+          <Picker selectedValue={tipoDocumento} onValueChange={setTipoDocumento} style={styles.picker}>
+            <Picker.Item label="Seleccione..." value="" />
+            <Picker.Item label="Cédula de Ciudadanía" value="CC" />
+            <Picker.Item label="Tarjeta de Identidad" value="TI" />
+            <Picker.Item label="Cédula de Extranjería" value="CE" />
+            <Picker.Item label="Pasaporte" value="PA" />
+          </Picker>
+        </View>
 
-      <View style={styles.pickerContainer}>
-        <Text style={styles.label}>Tipo de Documento</Text>
-        <Picker
-          selectedValue={tipoDocumento}
-          onValueChange={(itemValue) => setTipoDocumento(itemValue)}
-          style={styles.picker}
-        >
-          <Picker.Item label="Seleccione..." value="" />
-          <Picker.Item label="Cédula de Ciudadanía" value="CC" />
-          <Picker.Item label="Tarjeta de Identidad" value="TI" />
-          <Picker.Item label="Cédula de Extranjería" value="CE" />
-          <Picker.Item label="Pasaporte" value="PA" />
-        </Picker>
-      </View>
+        <TextInput style={styles.input} placeholder="Número de documento" keyboardType="numeric" value={numeroDocumento} onChangeText={setNumeroDocumento} />
+        <TextInput style={styles.input} placeholder="Fecha de nacimiento (DD/MM/AAAA)" value={fechaNacimiento} onChangeText={setFechaNacimiento} />
+        <TextInput style={styles.input} placeholder="Nacionalidad" value={nacionalidad} onChangeText={setNacionalidad} />
+        <TextInput style={styles.input} placeholder="Departamento" value={departamento} onChangeText={setDepartamento} />
+        <TextInput style={styles.input} placeholder="Ciudad" value={ciudad} onChangeText={setCiudad} />
+        <TextInput style={styles.input} placeholder="Barrio" value={barrio} onChangeText={setBarrio} />
+        <TextInput style={styles.input} placeholder="Teléfono" keyboardType="phone-pad" value={telefono} onChangeText={setTelefono} />
+        <TextInput style={styles.input} placeholder="Correo electrónico" keyboardType="email-address" value={correo} onChangeText={setCorreo} />
+        <TextInput style={styles.input} placeholder="Programa al que desea inscribirse" value={programa} onChangeText={setPrograma} />
 
-      <TextInput
-        style={styles.input}
-        placeholder="Número de documento"
-        keyboardType="numeric"
-        value={numeroDocumento}
-        onChangeText={setNumeroDocumento}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Fecha de nacimiento (DD/MM/AAAA)"
-        value={fechaNacimiento}
-        onChangeText={setFechaNacimiento}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Nacionalidad"
-        value={nacionalidad}
-        onChangeText={setNacionalidad}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Departamento"
-        value={departamento}
-        onChangeText={setDepartamento}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Ciudad"
-        value={ciudad}
-        onChangeText={setCiudad}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Barrio"
-        value={barrio}
-        onChangeText={setBarrio}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Teléfono"
-        keyboardType="phone-pad"
-        value={telefono}
-        onChangeText={setTelefono}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Correo electrónico"
-        keyboardType="email-address"
-        value={correo}
-        onChangeText={setCorreo}
-      />
-
-      <TextInput
-        style={styles.input}
-        placeholder="Programa al que desea inscribirse"
-        value={programa}
-        onChangeText={setPrograma}
-      />
-
-      <TouchableOpacity style={styles.button} onPress={handleSubmit}>
-        <Text style={styles.buttonText}>Enviar</Text>
-      </TouchableOpacity>
-
-      {onBack && (
-        <TouchableOpacity style={styles.backButton} onPress={onBack}>
-          <Text style={styles.backButtonText}>Volver</Text>
+        <TouchableOpacity style={styles.button} onPress={handleSubmit}>
+          <Text style={styles.buttonText}>Enviar</Text>
         </TouchableOpacity>
-      )}
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     padding: 20,
-    backgroundColor: '#fff',
+    paddingBottom: 100,
   },
   title: {
     fontSize: 22,
@@ -193,14 +125,6 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff',
-    fontWeight: 'bold',
-  },
-  backButton: {
-    marginTop: 10,
-    alignItems: 'center',
-  },
-  backButtonText: {
-    color: '#1E3A8A',
     fontWeight: 'bold',
   },
 });

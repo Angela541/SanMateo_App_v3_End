@@ -21,7 +21,7 @@ export default function TabBar({ active='home', onHome, onCatalog, onLogout, car
         icon={<Ionicons name={active==='home'?'home':'home-outline'} size={22} />}
       />
       <Item
-        label="Catálogo"
+        label="Programas"
         active={active==='catalog'}
         onPress={onCatalog}
         icon={<MaterialCommunityIcons name={active==='catalog'?'view-grid':'view-grid-outline'} size={22} />}

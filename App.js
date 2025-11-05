@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { SafeAreaView } from "react-native-safe-area-context"; // ✅ actualizado
+import { SafeAreaView } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
+
+// 🧩 Componentes y pantallas
 import SplashScreen from "./src/components/SplashScreen.js";
 import LoginScreen from "./src/screens/LoginScreen.js";
 import RegisterScreen from "./src/screens/RegisterScreen.js";
@@ -10,9 +12,10 @@ import ProductDetailScreen from "./src/screens/ProductDetailScreen.js";
 import ErrorBoundary from "./src/components/ErrorBoundary.js";
 import DiagScreen from "./src/screens/DiagScreen.js";
 import FormularioScreen from "./src/screens/FormularioScreen.js";
+import NewsDetailScreen from "./src/screens/NewsDetailScreen.js";
+
 import { API } from "./src/config.js";
 import { fetchJSON } from "./src/lib/net.js";
-import NewsDetailScreen from "./src/screens/NewsDetailScreen.js";
 
 export default function App() {
   const [screen, setScreen] = useState("splash");
@@ -21,20 +24,16 @@ export default function App() {
   const [cartCount, setCartCount] = useState(0);
   const [selectedNews, setSelectedNews] = useState(null);
 
-  function gotoHome() { setScreen("home"); }
-  function gotoCatalog() { setScreen("catalog"); }
-  function gotoProduct(item) { setSelected(item); setScreen("product"); }
-  function gotoFormulario() { setScreen("formulario"); } // ✅ nueva función
-  function logout() { setUser(null); setCartCount(0); setScreen("login"); }
-  function gotoHome(){ setScreen("home"); }
-  function gotoCatalog(){ setScreen("catalog"); }
-  function gotoProduct(item){ setSelected(item); setScreen("product"); }
-  function logout(){ setUser(null); setCartCount(0); setScreen("login"); }
-  function gotoNews(link){ setSelectedNews(link); setScreen("news"); }
-  function goBackFromNews(){ setSelectedNews(null); setScreen("home"); }
-  
+  // ✅ Navegación
+  const gotoHome = () => setScreen("home");
+  const gotoCatalog = () => setScreen("catalog");
+  const gotoProduct = (item) => { setSelected(item); setScreen("product"); };
+  const gotoFormulario = () => setScreen("formulario");
+  const logout = () => { setUser(null); setCartCount(0); setScreen("login"); };
+  const gotoNews = (link) => { setSelectedNews(link); setScreen("news"); };
+  const goBackFromNews = () => { setSelectedNews(null); setScreen("home"); };
 
-
+  // ✅ Cargar cantidad del carrito
   async function reloadCartCount(email) {
     if (!email) return;
     try {
@@ -43,17 +42,24 @@ export default function App() {
       let total = 0;
       for (const it of arr) { total += (it?.quantity || 0); }
       setCartCount(total);
-    } catch (e) { /* ignore */ }
+    } catch (e) { /* ignorar error */ }
   }
 
-  useEffect(() => { if (user?.email) reloadCartCount(user.email); }, [user?.email]);
+  useEffect(() => {
+    if (user?.email) reloadCartCount(user.email);
+  }, [user?.email]);
 
+  // ✅ Renderizado de pantallas
   return (
     <SafeAreaView style={{ flex: 1 }}>
       <StatusBar style="dark" />
       <ErrorBoundary>
+
         {screen === "splash" && (
-          <SplashScreen onClose={() => setScreen("login")} onDiag={() => setScreen("diag")} />
+          <SplashScreen
+            onClose={() => setScreen("login")}
+            onDiag={() => setScreen("diag")}
+          />
         )}
 
         {screen === "login" && (
@@ -63,7 +69,9 @@ export default function App() {
           />
         )}
 
-        {screen === "register" && <RegisterScreen onBack={() => setScreen("login")} />}
+        {screen === "register" && (
+          <RegisterScreen onBack={() => setScreen("login")} />
+        )}
 
         {screen === "home" && (
           <HomeScreen
@@ -72,9 +80,9 @@ export default function App() {
             onLogout={logout}
             onHome={() => { reloadCartCount(user?.email); gotoHome(); }}
             onOpenProduct={gotoProduct}
-            onOpenNews={gotoNews} 
+            onOpenNews={gotoNews}
             cartCount={cartCount}
-            onOpenFormulario={gotoFormulario} // ✅ lo pasamos aquí
+            onOpenFormulario={gotoFormulario} // ✅ aquí conectamos Inscripciones
           />
         )}
 
@@ -95,16 +103,28 @@ export default function App() {
             onHome={() => { reloadCartCount(user?.email); gotoHome(); }}
             onCatalog={() => { reloadCartCount(user?.email); gotoCatalog(); }}
             onLogout={logout}
-            onCartInc={(n) => setCartCount(c => c + (n || 0))}
+            onCartInc={(n) => setCartCount((c) => c + (n || 0))}
           />
         )}
 
         {screen === "diag" && <DiagScreen />}
-        {screen==="news" && <NewsDetailScreen link={selectedNews} onBack={goBackFromNews}/>}
 
-        {screen === "formulario" && (
-          <FormularioScreen onBack={() => setScreen("home")} />
+        {screen === "news" && (
+          <NewsDetailScreen
+            link={selectedNews}
+            onBack={goBackFromNews}
+          />
         )}
+
+        {screen === "formulario" && ( // ✅ en minúsculas
+          <FormularioScreen
+            onBack={() => setScreen("home")}
+            onHome={() => setScreen("home")}
+            onCatalog={() => setScreen("catalog")}
+            onLogout={logout}
+          />
+        )}
+
       </ErrorBoundary>
     </SafeAreaView>
   );
