@@ -16,7 +16,7 @@ export default function FormularioInscripcion({ onBack }) {
   const [correo, setCorreo] = useState('');
   const [programa, setPrograma] = useState('');
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     const datos = {
       nombre,
       apellido,
@@ -32,9 +32,23 @@ export default function FormularioInscripcion({ onBack }) {
       programa,
     };
 
-    console.log('Formulario enviado:', datos);
+    try {
+      const response = await fetch("https://c1f8b6c8-b2ef-4a6c-a331-ff9cc689560e-00-22gyc9exall1t.kirk.replit.dev:3000/inscripciones", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(datos),
+      });
 
-    Alert.alert('✅ Envío exitoso', 'Tu formulario ha sido enviado correctamente.');
+      const result = await response.json();
+      if (result.success) {
+        Alert.alert("✅ Envío exitoso", result.message);
+      } else {
+        Alert.alert("⚠️ Error", result.message);
+      }
+    } catch (error) {
+      console.error("Error enviando inscripción:", error);
+      Alert.alert("❌ Error", "No se pudo enviar la inscripción");
+    }
   };
 
   return (
