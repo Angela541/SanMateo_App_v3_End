@@ -9,7 +9,6 @@ import {
   Alert,
 } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
-import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 
 export default function FormularioInscripcion() {
   const [nombre, setNombre] = useState('');
@@ -25,22 +24,48 @@ export default function FormularioInscripcion() {
   const [correo, setCorreo] = useState('');
   const [programa, setPrograma] = useState('');
 
+  const [errors, setErrors] = useState({});
+
+  const onlyText = (text, field, fieldName) => {
+    const regex = /^[A-Za-zÁÉÍÓÚáéíóúñÑ\s]+$/;
+    if (text === '' || regex.test(text)) {
+      field(text);
+      setErrors(prev => ({ ...prev, [fieldName]: '' }));
+    } else {
+      setErrors(prev => ({ ...prev, [fieldName]: 'Solo se permiten letras' }));
+    }
+  };
+
+  const onlyNumbers = (text, field, fieldName) => {
+    const regex = /^[0-9]*$/;
+    if (regex.test(text)) {
+      field(text);
+      setErrors(prev => ({ ...prev, [fieldName]: '' }));
+    } else {
+      setErrors(prev => ({ ...prev, [fieldName]: 'Solo se permiten números' }));
+    }
+  };
+
+  const validateEmail = (text) => {
+    setCorreo(text);
+    const regex = /\S+@\S+\.\S+/;
+    if (!regex.test(text)) {
+      setErrors(prev => ({ ...prev, correo: 'Correo no válido' }));
+    } else {
+      setErrors(prev => ({ ...prev, correo: '' }));
+    }
+  };
+
   const handleSubmit = () => {
-    const datos = {
-      nombre,
-      apellido,
-      tipoDocumento,
-      numeroDocumento,
-      fechaNacimiento,
-      nacionalidad,
-      departamento,
-      ciudad,
-      barrio,
-      telefono,
-      correo,
-      programa,
-    };
-    console.log('Formulario enviado:', datos);
+    if (
+      !nombre || !apellido || !tipoDocumento || !numeroDocumento ||
+      !fechaNacimiento || !nacionalidad || !departamento || !ciudad ||
+      !barrio || !telefono || !correo || !programa
+    ) {
+      Alert.alert("⚠ Atención", "Falta un campo por llenar");
+      return;
+    }
+
     Alert.alert('✅ Envío exitoso', 'Tu formulario ha sido enviado correctamente.');
   };
 
@@ -49,8 +74,13 @@ export default function FormularioInscripcion() {
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.title}>Formulario de Inscripción</Text>
 
-        <TextInput style={styles.input} placeholder="Nombres completos" value={nombre} onChangeText={setNombre} />
-        <TextInput style={styles.input} placeholder="Apellidos" value={apellido} onChangeText={setApellido} />
+        <TextInput style={styles.input} placeholder="Nombres completos" value={nombre}
+          onChangeText={(t) => onlyText(t, setNombre, 'nombre')} />
+        {errors.nombre && <Text style={styles.error}>{errors.nombre}</Text>}
+
+        <TextInput style={styles.input} placeholder="Apellidos" value={apellido}
+          onChangeText={(t) => onlyText(t, setApellido, 'apellido')} />
+        {errors.apellido && <Text style={styles.error}>{errors.apellido}</Text>}
 
         <View style={styles.pickerContainer}>
           <Text style={styles.label}>Tipo de Documento</Text>
@@ -63,15 +93,50 @@ export default function FormularioInscripcion() {
           </Picker>
         </View>
 
-        <TextInput style={styles.input} placeholder="Número de documento" keyboardType="numeric" value={numeroDocumento} onChangeText={setNumeroDocumento} />
-        <TextInput style={styles.input} placeholder="Fecha de nacimiento (DD/MM/AAAA)" value={fechaNacimiento} onChangeText={setFechaNacimiento} />
-        <TextInput style={styles.input} placeholder="Nacionalidad" value={nacionalidad} onChangeText={setNacionalidad} />
-        <TextInput style={styles.input} placeholder="Departamento" value={departamento} onChangeText={setDepartamento} />
-        <TextInput style={styles.input} placeholder="Ciudad" value={ciudad} onChangeText={setCiudad} />
-        <TextInput style={styles.input} placeholder="Barrio" value={barrio} onChangeText={setBarrio} />
-        <TextInput style={styles.input} placeholder="Teléfono" keyboardType="phone-pad" value={telefono} onChangeText={setTelefono} />
-        <TextInput style={styles.input} placeholder="Correo electrónico" keyboardType="email-address" value={correo} onChangeText={setCorreo} />
-        <TextInput style={styles.input} placeholder="Programa al que desea inscribirse" value={programa} onChangeText={setPrograma} />
+        <TextInput style={styles.input} placeholder="Número de documento" keyboardType="numeric" value={numeroDocumento}
+          onChangeText={(t) => onlyNumbers(t, setNumeroDocumento, 'numeroDocumento')} />
+        {errors.numeroDocumento && <Text style={styles.error}>{errors.numeroDocumento}</Text>}
+
+        <TextInput style={styles.input} placeholder="Fecha de nacimiento (DD/MM/AAAA)" value={fechaNacimiento}
+          onChangeText={setFechaNacimiento} />
+
+        <TextInput style={styles.input} placeholder="Nacionalidad" value={nacionalidad}
+          onChangeText={(t) => onlyText(t, setNacionalidad, 'nacionalidad')} />
+        {errors.nacionalidad && <Text style={styles.error}>{errors.nacionalidad}</Text>}
+
+        <TextInput style={styles.input} placeholder="Departamento" value={departamento}
+          onChangeText={(t) => onlyText(t, setDepartamento, 'departamento')} />
+        {errors.departamento && <Text style={styles.error}>{errors.departamento}</Text>}
+
+        <TextInput style={styles.input} placeholder="Ciudad" value={ciudad}
+          onChangeText={(t) => onlyText(t, setCiudad, 'ciudad')} />
+        {errors.ciudad && <Text style={styles.error}>{errors.ciudad}</Text>}
+
+        <TextInput style={styles.input} placeholder="Barrio" value={barrio}
+          onChangeText={(t) => onlyText(t, setBarrio, 'barrio')} />
+        {errors.barrio && <Text style={styles.error}>{errors.barrio}</Text>}
+
+        <TextInput style={styles.input} placeholder="Teléfono" keyboardType="phone-pad" value={telefono}
+          onChangeText={(t) => onlyNumbers(t, setTelefono, 'telefono')} />
+        {errors.telefono && <Text style={styles.error}>{errors.telefono}</Text>}
+
+        <TextInput style={styles.input} placeholder="Correo electrónico" keyboardType="email-address" value={correo}
+          onChangeText={validateEmail} />
+        {errors.correo && <Text style={styles.error}>{errors.correo}</Text>}
+
+        <View style={styles.pickerContainer}>
+          <Text style={styles.label}>Programa al que desea inscribirse</Text>
+          <Picker selectedValue={programa} onValueChange={setPrograma} style={styles.picker}>
+            <Picker.Item label="Seleccione un programa..." value="" />
+            <Picker.Item label="Apoyo Alimentario" value="alimentario" />
+            <Picker.Item label="Vivienda Social" value="vivienda" />
+            <Picker.Item label="Subsidio Estudiantil" value="estudiantil" />
+            <Picker.Item label="Auxilio Económico" value="economico" />
+            <Picker.Item label="Programa Adulto Mayor" value="adulto_mayor" />
+            <Picker.Item label="Becas Educativas" value="becas" />
+            <Picker.Item label="Atención a Discapacidad" value="discapacidad" />
+          </Picker>
+        </View>
 
         <TouchableOpacity style={styles.button} onPress={handleSubmit}>
           <Text style={styles.buttonText}>Enviar</Text>
@@ -98,7 +163,7 @@ const styles = StyleSheet.create({
     borderColor: '#ccc',
     borderRadius: 8,
     padding: 10,
-    marginBottom: 12,
+    marginBottom: 5,
   },
   pickerContainer: {
     borderWidth: 1,
@@ -127,4 +192,10 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontWeight: 'bold',
   },
+  error: {
+    color: 'red',
+    fontSize: 12,
+    marginBottom: 5,
+    marginLeft: 5,
+  }
 });

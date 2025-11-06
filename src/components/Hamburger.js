@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Linking } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Modal } from 'react-native';
 
-export default function Hamburger({ onHome, onCatalog, onLogout, onProfile, onInscripciones }) {
+export default function Hamburger({ onHome, onProgramas, onLogout, onProfile, onInscripciones }) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -19,8 +19,9 @@ export default function Hamburger({ onHome, onCatalog, onLogout, onProfile, onIn
             <Text style={s.buttonText}>⌂ Inicio</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={s.button} onPress={() => { setOpen(false); onCatalog?.(); }}>
-            <Text style={s.buttonText}>⇨ Catálogo</Text>
+          {/* ✅ ESTE BOTÓN AHORA VA A PROGRAMAS */}
+          <TouchableOpacity style={s.button} onPress={() => { setOpen(false); onProgramas?.(); }}>
+            <Text style={s.buttonText}>⇨ Programas</Text>
           </TouchableOpacity>
 
           <TouchableOpacity style={s.button} onPress={() => { setOpen(false); onInscripciones?.(); }}>
