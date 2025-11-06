@@ -8,9 +8,7 @@ function normalize(str=''){ return str.normalize('NFD').replace(/[\u0300-\u036f]
 
 const BANDS = [
   { key:'all', label:'Todos', fn: (p)=>true },
-  { key:'low', label:'≤ $300k', fn: (p)=> (p?.price||0) <= 300000 },
-  { key:'mid', label:'$300k–$800k', fn: (p)=> (p?.price||0) > 300000 && (p?.price||0) <= 800000 },
-  { key:'high', label:'≥ $800k', fn: (p)=> (p?.price||0) > 800000 },
+  
 ];
 
 export default function CatalogScreen({ onHome, onLogout, onOpenProduct, cartCount=0 }){
@@ -62,12 +60,12 @@ export default function CatalogScreen({ onHome, onLogout, onOpenProduct, cartCou
   function setBandAndFilter(k){ setBand(k); applyFilters(all, k, query); }
 
   return (<View style={{flex:1, backgroundColor:'#fff'}}>
-    <Text style={s.t}>Catálogo</Text>
+    <Text style={s.t}>Programas de interés social</Text>
 
     <View style={s.searchRow}>
       <TextInput
         value={query} onChangeText={setQuery} onSubmitEditing={doSearch}
-        placeholder="Buscar en catálogo" style={s.in} returnKeyType="search" blurOnSubmit={true}
+        placeholder="Buscar en programas" style={s.in} returnKeyType="search" blurOnSubmit={true}
       />
       <TouchableOpacity onPress={doSearch} style={s.btn}><Text style={s.btnT}>Buscar</Text></TouchableOpacity>
       <TouchableOpacity onPress={()=>{setQuery(''); setBand('all'); setView(all);}} style={[s.btn, s.btnGhost]}><Text style={[s.btnT, s.btnTG]}>Limpiar</Text></TouchableOpacity>
